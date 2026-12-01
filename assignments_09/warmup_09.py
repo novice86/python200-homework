@@ -1,7 +1,7 @@
 import os
 from dotenv import load_dotenv, find_dotenv
 from supabase import create_client, Client
-from datetime import date
+from datetime import date, timedelta
 
 
 # Connection Question 1
@@ -59,7 +59,10 @@ def get_records_by_date_range(supabase: Client, start_date: str, end_date: str) 
     response = supabase.table("weather_raw").select("*").gte("date", start_date).lte("date", end_date).execute()
     return response.data
 
-print(get_records_by_date_range(client, "2026-10-01", "2026-12-31"))
+today = date.today()
+start_date = (today - timedelta(days=1)).isoformat()
+end_date = (today + timedelta(days=1)).isoformat()
+print(get_records_by_date_range(client, start_date, end_date))
 
 # CRUD Question 3
 # Plain insert raises an error if a row with the same primary key already exists.

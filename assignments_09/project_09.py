@@ -82,6 +82,16 @@ def safe_upsert(client: Client, records: list[dict]) -> None:
 supabase_client = get_client()
 safe_upsert(client=supabase_client, records=records)
 
+# Idempotency check: rerun the upsert again to ensure no duplicates are created
+safe_upsert(client=supabase_client, records=records)
+
+# Check the number of records in the table after the upsert operation. It should be 365 for the year 2023.
+response = supabase_client.table("weather_raw").select("*").execute()
+print(f"Total number of records: {len(response.data)}. Expected 365 records for the year 2023.")
+# Idempotency is when we can run the same operation multiple times and still have stable and valid results. 
+# In this case, running the upsert operation multiple times should not create duplicate records in the database.
+
+
 # Step 4: Verify
 response = supabase_client.table("weather_raw").select("*").execute()
 print(f"Total number of records: {len(response.data)}")
@@ -108,5 +118,5 @@ print(f"Earliest {column}: {earliest} | Latest {column}: {latest}")
 response = supabase_client.table("weather_raw").select("*").eq("date", "2023-07-04").execute()
 print(response.data)
 
-
+# Link to the video: https://youtu.be/_VExzf1FHhM
 
