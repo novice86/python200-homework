@@ -39,7 +39,7 @@ def get_client():
 # if we run this function twice insert will raise an error since a row with primary key already exists.
 # To avoid this, we can use upsert instead of insert. Upsert will insert a new row if the primary key does not exist,
 # or update the existing row if it does.
-def insert_test_records(supabase: Client) -> None:
+def insert_test_record(supabase: Client) -> None:
     weather_data = {
         "date": date.today().isoformat(),
         "temperature_2m_max": 25.0,
@@ -52,7 +52,7 @@ def insert_test_records(supabase: Client) -> None:
 
 
 client = get_client()
-insert_test_records(client)
+insert_test_record(client)
 
 # CRUD Question 2
 def get_records_by_date_range(supabase: Client, start_date: str, end_date: str) -> list[dict]:

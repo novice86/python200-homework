@@ -51,6 +51,7 @@ records = [
     for i in range(num_rows)
 ]
 
+# For the whole year I expect to have 365 years, this is the exact number of days in 2023, which is not a leap year.
 if records:
     print("First record:", records[0])
     print("Last record:", records[-1])
@@ -79,7 +80,7 @@ def safe_upsert(client: Client, records: list[dict]) -> None:
     print(f"Upserted {len(response.data)} records")
 
 supabase_client = get_client()
-# safe_upsert(client=supabase_client, records=records)
+safe_upsert(client=supabase_client, records=records)
 
 # Step 4: Verify
 response = supabase_client.table("weather_raw").select("*").execute()
