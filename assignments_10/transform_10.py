@@ -207,3 +207,5 @@ if __name__ == "__main__":
 #    partial failure recovery; we would address these with async/concurrent
 #    requests or batching, checkpointing/idempotent writes to Supabase, and
 #    caching or generating LLM summaries only for filtered/key subsets.
+
+# Link to the video walkthrough: https://youtu.be/S6uRoCFmADA

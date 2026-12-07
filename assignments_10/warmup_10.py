@@ -5,6 +5,11 @@ import time
 # and a probability don't tell a runner what to expect or why. 
 # This is where the LLM step earns its place: it takes the weather features and 
 # the model's prediction and produces a short, human-readable recommendation.
+# if we try to swap them - using LLM to make hte binary good/skip prediction and 
+# and the ML model to write the recommendation, we would lose the ability to make 
+# a prediction based on historical data and patterns, which is what the ML model is designed for. 
+# The LLM is better suited for generating human-readable text based on the prediction and weather features, 
+# while the ML model is better suited for making predictions based on historical data.
 
 # ML/LLM Question 2
 # For each task below, write one sentence in a comment block stating whether you would use a trained ML model, an LLM, or deterministic code, and why:
@@ -37,6 +42,8 @@ import time
 # Write a function call_with_retry(client, messages, max_retries=3) that calls client.chat.completions.create() 
 # and retries up to max_retries times on any exception, with a 2-second wait between attempts. 
 # On final failure, return None. In a comment, describe when you would use this in a production pipeline.
+# We would use this function in a production pipeline when making an API call to an external service
+# that may occasionally fail due to network issues, rate limiting, or other transient errors.
 
 def call_with_retry(client, messages, max_retries=3):
     for attempt in range(max_retries):
