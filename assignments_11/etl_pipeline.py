@@ -264,6 +264,7 @@ def flow():
     load_raw(records)
     enrichment_records = transform()
     load_enriched(enrichment_records)
+    print("Pipeline is completed")
 
 
 if __name__ == "__main__":
