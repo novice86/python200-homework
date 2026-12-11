@@ -197,13 +197,14 @@ def load_raw(records: list[dict]) -> None:
     Args:
         records (list[dict]): A list of records to load.
     """
+    logger = get_run_logger()
     client = get_supabase_client()
     response = (
         client.table("weather_raw")
         .upsert(records, on_conflict="date")  # Use the primary key column name for on_conflict
         .execute()
     )
-    print(f"Upserted {len(response.data)} records into 'weather_raw' table.")
+    logger.info(f"Upserted {len(response.data)} records into 'weather_raw' table.")
 
 
 @task
@@ -212,9 +213,10 @@ def transform() -> list[dict]:
     Returns:
         list[dict]: A list of enriched records.
     """
+    logger = get_run_logger()
     to_classify = read_new_records()
     if not to_classify:
-        print("No new records to process.")
+        logger.info("No new records to process.")
         return []
     
     enrichment_records = classify(to_classify)
@@ -229,8 +231,9 @@ def load_enriched(enrichment_records: list[dict]) -> None:
     Args:
         enrichment_records (list[dict]): A list of enriched records to load.
     """
+    logger = get_run_logger()
     if not enrichment_records:
-        print("No enriched records to load.")
+        logger.info("No enriched records to load.")
         return
 
     client = get_supabase_client()
@@ -239,7 +242,7 @@ def load_enriched(enrichment_records: list[dict]) -> None:
         .upsert(enrichment_records, on_conflict="date")
         .execute()
     )
-    print(f"Upserted {len(response.data)} records into 'weather_enriched' table.")
+    logger.info(f"Upserted {len(response.data)} records into 'weather_enriched' table.")
 
 
 @flow(name="ETL Pipeline: Weather Data Enrichment", log_prints=True, retries=2, retry_delay_seconds=5)
@@ -259,13 +262,16 @@ def flow():
         ],
         "timezone": "America/New_York",
     }
+    logger = get_run_logger()
 
     records = extract(url, params)
     load_raw(records)
     enrichment_records = transform()
     load_enriched(enrichment_records)
-    print("Pipeline is completed")
+    logger.info("Pipeline is completed")
 
 
 if __name__ == "__main__":
     flow()
+
+# link to the video walkthrough: https://youtu.be/dw5WQOvTW_o
